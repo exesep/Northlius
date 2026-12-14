@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Northlius Sherpa — Mountain Forum</title>
+  <meta name="description" content="A calm, threaded mountain forum for routes, conditions, gear, and official guides. 350-character posts, nested replies, photos, video, and camera capture. Local mode is ephemeral and does not share posts between people.">
+  <meta name="theme-color" content="#ffffff">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' blob:; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; media-src 'self' blob:; worker-src 'none'; manifest-src 'self'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Permissions-Policy" content="camera=(self), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), fullscreen=()">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon-matterhorn.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="chat.css">
+</head>
+<body class="chat-page forum-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <header class="site-header threads-header">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="brand" href="index.html"><img class="brand-mark" src="assets/northlius-pine-logo.svg" alt=""><span>Northlius Sherpa</span></a>
+      <div class="nav-links threads-nav" id="chat-nav-links">
+        <a href="index.html#mountains">Mountains</a>
+        <a href="alps.html">All Alps</a>
+        <a href="guides.html">Guides</a>
+        <a href="chat.html" aria-current="page">Forum</a>
+        <a href="marketplace.html">Marketplace</a>
+        <a class="nav-cta" href="login.html">Sign in</a>
+      </div>
+    </nav>
+  </header>
+  <main class="shell chat-main threads-main" id="main">
+    <header class="threads-page-head">
+      <div>
+        <p class="threads-kicker">Northlius Sherpa</p>
+        <h1>Forum</h1>
+      </div>
+      <p class="threads-mode"><span class="local-dot" aria-hidden="true"></span>Local mode · ephemeral</p>
+    </header>
+    <div id="chat-crisis" class="chat-crisis" role="alert" hidden><strong>If someone is in immediate danger or may harm themselves or others, contact local emergency services and a trusted person.</strong> Don’t rely on this forum for rescue, medical help, or emergency response. <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">Find crisis support</a>.</div>
+    <div class="forum-layout threads-layout">
+      <aside class="forum-sidebar threads-sidebar" aria-label="Communities and forum information">
+        <div class="threads-profile">
+          <span class="thread-avatar thread-avatar-lg" aria-hidden="true">N</span>
+          <div><strong>Northlius Sherpa</strong><span>Mountain community</span></div>
+        </div>
+        <section class="threads-communities" aria-labelledby="communities-title">
+          <div class="threads-section-head"><h2 id="communities-title">Communities</h2><span>17</span></div>
+          <div class="threads-search">
+            <label class="sr-only" for="community-query">Find community</label>
+            <input id="community-query" type="search" placeholder="Find a community" maxlength="80" autocomplete="off">
+          </div>
+          <nav class="community-list" id="community-list" aria-label="Mountain communities"><button type="button" class="community-button is-active" data-community="all">Home · All communities</button></nav>
+        </section>
+        <details class="threads-rules forum-rules">
+          <summary>Community rules</summary>
+          <ol>
+            <li>Keep reports accurate and sourced. No invented routes, conditions, or safety claims.</li>
+            <li>No passwords, keys, contact details, medical information, or private locations.</li>
+            <li>Be respectful. No harassment, hate, spam, or illegal content.</li>
+            <li>Only upload media you have the right to share. No minors or private people without consent.</li>
+            <li>Local mode has no server moderation or content scanning. Reports need a connected backend.</li>
+          </ol>
+        </details>
+        <details class="threads-about">
+          <summary>About this space</summary>
+          <p>Posts, replies, votes, and media live only in this browser tab. Nothing is shared with other people, and no server-side moderation or scanning runs here.</p>
+          <p>A shared forum needs <code>chat-server.py</code> deployed with authentication, CSRF protection, rate limits, human moderation, and media scanning. That service is not running in local mode.</p>
+        </details>
+        <nav class="forum-links threads-links" aria-label="Mountain tools">
+          <a href="index.html#equipment">Checklist</a>
+          <a href="index.html#readiness">Readiness</a>
+          <a href="guides.html">Official guides</a>
+          <a href="alps.html">All Alps</a>
+          <a href="security.html">Security</a>
+        </nav>
+        <div class="threads-local-card">
+          <strong>Local session</strong>
+          <p>Refreshing the page or clearing the session removes local posts and media.</p>
+          <button type="button" id="clear-messages" class="btn btn-secondary">Clear local posts</button>
+        </div>
+      </aside>
+      <section class="forum-feed threads-feed" aria-labelledby="forum-feed-title">
+        <div class="threads-feed-head">
+          <div><h2 id="forum-feed-title">Home</h2><p>All communities</p></div>
+        </div>
+        <div class="threads-filterbar">
+          <div class="threads-search threads-search-feed">
+            <label class="sr-only" for="forum-query">Search posts and replies</label>
+            <input id="forum-query" type="search" placeholder="Search posts" maxlength="160" autocomplete="off">
+          </div>
+          <label class="sr-only" for="forum-community">Community</label>
+          <select id="forum-community"><option value="all">All communities</option></select>
+          <label class="sr-only" for="forum-sort">Sort posts</label>
+          <select id="forum-sort"><option value="hot">Hot</option><option value="new">New</option><option value="top">Top</option><option value="controversial">Controversial</option><option value="old">Old</option><option value="comments">Most replies</option></select>
+        </div>
+        <details class="create-post" id="create-post">
+          <summary>
+            <span class="thread-avatar composer-avatar" aria-hidden="true">N</span>
+            <span class="composer-prompt">Share a route, condition, or question…</span>
+            <span class="composer-cta">Post</span>
+          </summary>
+          <form class="chat-form forum-post-form" id="chat-form" novalidate>
+            <div class="forum-post-meta">
+              <div><label class="field-label" for="post-community">Community</label><select id="post-community" name="community"><option value="mountains">m/Mountains</option></select></div>
+              <div><label class="field-label" for="post-flair">Flair</label><select id="post-flair" name="flair"><option value="question">Question</option><option value="route">Route</option><option value="conditions">Conditions</option><option value="gear">Gear</option><option value="official">Official</option><option value="safety">Safety</option><option value="other">Other</option></select></div>
+            </div>
+            <label class="field-label" for="post-title">Title <span id="post-title-count" class="composer-count">0 / 120</span></label>
+            <input id="post-title" name="title" type="text" maxlength="120" required placeholder="Add a clear title">
+            <label class="field-label" for="chat-message">Message <span id="chat-count" class="composer-count">0 / 350</span></label>
+            <textarea id="chat-message" name="message" maxlength="350" rows="5" placeholder="Share what you know. Keep it accurate and kind."></textarea>
+            <p class="chat-help">Maximum <strong>350</strong> characters per post and reply. Titles up to 120. Photos and video are not scanned in local mode.</p>
+            <fieldset class="chat-uploads">
+              <legend>Media</legend>
+              <p>Up to 4 files. Photo ≤10 MB, video ≤50 MB, 60 MB total. Unsafe file types are rejected.</p>
+              <div class="file-fields">
+                <label class="file-field"><input id="chat-media" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,video/mp4,video/webm,video/quicktime" multiple><span>Photo or video</span></label>
+                <label class="file-field"><input id="chat-camera-photo-file" type="file" accept="image/jpeg,image/png,image/webp" capture="environment"><span>Camera photo</span></label>
+                <label class="file-field"><input id="chat-camera-video-file" type="file" accept="video/mp4,video/webm,video/quicktime" capture="environment"><span>Camera video</span></label>
+              </div>
+            </fieldset>
+            <div class="camera-section">
+              <div class="camera-actions">
+                <button type="button" id="open-camera" class="btn btn-secondary">Open camera</button>
+                <button type="button" id="capture-photo" class="btn btn-secondary" hidden>Capture photo</button>
+                <button type="button" id="record-video" class="btn btn-secondary" hidden>Start video</button>
+                <button type="button" id="close-camera" class="btn btn-secondary" hidden>Close camera</button>
+              </div>
+              <p id="camera-status" class="camera-status" aria-live="polite"></p>
+              <video id="camera-preview" hidden muted playsinline></video>
+              <canvas id="camera-canvas" hidden></canvas>
+            </div>
+            <div class="attachment-preview" id="attachment-preview" aria-live="polite"></div>
+            <p class="form-status" id="chat-status" aria-live="polite"></p>
+            <div class="chat-actions"><span class="composer-hint">Stays in this tab</span><button class="btn btn-primary" type="submit">Post</button></div>
+          </form>
+        </details>
+        <p id="forum-count" class="forum-count" aria-live="polite" role="status"></p>
+        <section class="chat-messages forum-posts" id="chat-messages" aria-label="Mountain posts" aria-live="polite" aria-relevant="additions"><p class="empty-state">No posts yet. Start the conversation.</p></section>
+      </section>
+    </div>
+    <section class="chat-legal" aria-labelledby="forum-legal-title">
+      <h2 id="forum-legal-title">Safety and privacy</h2>
+      <p>Route and condition reports are community posts, not verified guidance. Confirm conditions with official guides, local authorities, and current forecasts. This forum cannot request rescue or provide medical help.</p>
+      <p>Don’t post passwords, keys, contact details, medical information, precise private locations, or other people’s media without permission. Local posts disappear when you refresh or clear the session.</p>
+      <p class="threads-legal-links"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="security.html">Security</a> · <a href="guides.html">Official guides</a> · <a href="login.html">Sign in</a> · <a href="index.html#print-checklist">Print checklist</a> · <a href="ATTRIBUTION.md">Attribution</a> · <a href="license.html">License</a></p>
+    </section>
+  </main>
+  <nav class="threads-tabbar" aria-label="Mobile navigation">
+    <a href="chat.html" aria-current="page">Forum</a>
+    <a href="alps.html">Alps</a>
+    <a href="guides.html">Guides</a>
+    <a href="marketplace.html">Market</a>
+    <a href="login.html">Sign in</a>
+  </nav>
+  <script src="chat.js" defer></script>
+</body>
+</html>

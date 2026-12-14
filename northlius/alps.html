@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Northlius Sherpa — Alpine Mountains</title>
+  <meta name="description" content="Alpine mountain directory. Search verified source-listed peaks + elevation + range + region + country + source + location. No invented routes, photos, difficulty, safety, prices, or purchases.">
+  <meta name="theme-color" content="#f1f6f0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'self'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), fullscreen=()">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon-matterhorn.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="alps.css">
+</head>
+<body class="alps-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Alpine mountain navigation">
+      <a class="brand" href="index.html"><img class="brand-mark" src="assets/northlius-pine-logo.svg" alt=""><span>Northlius Sherpa</span></a>
+      <button class="nav-toggle" id="alps-nav-toggle" type="button" aria-expanded="false" aria-controls="alps-nav-links" aria-label="Open menu"><span></span><span></span></button>
+      <div class="nav-links" id="alps-nav-links">
+        <a href="index.html#mountains">Mountain atlas</a><a href="alps.html" aria-current="page">All Alps</a><a href="index.html#equipment">Checklist</a><a href="mountains/matterhorn.html">Matterhorn</a><a href="mountains/mont-blanc.html">Mont Blanc</a><a href="marketplace.html">Marketplace</a><a href="login.html">Login</a>
+      </div>
+    </nav>
+  </header>
+  <main class="shell alps-main" id="main">
+    <section class="alps-hero" aria-labelledby="alps-title">
+      <p class="eyebrow">Alpine mountain directory</p>
+      <h1 id="alps-title">All Alpine mountains.</h1>
+      <p>Search verified source-listed Alpine peaks: name + elevation + prominence + range + region + country + source + location. Northlius Sherpa adds full route + photo + equipment + difficulty + safety details only where verified; it never invents them.</p>
+      <p class="alps-scope"><strong>Coverage:</strong> source-listed prominent Alpine mountains from Wikipedia’s 2,000–2,499m, 2,500–2,999m, above-3,000m lists, including source exceptions, plus the separately verified UIAA list of Alpine 4,000-metre summits; duplicates removed. This is not a claim that every minor hill, rock, topographic sub-summit, route, or peak below source thresholds is included. Facts checked 2026-12-10; verify current official + topographic + guide sources before climbing.</p>
+      <form id="alps-form" class="alps-search" role="search">
+        <label class="field-label" for="alps-query">Mountain</label>
+        <div class="alps-search-row"><input id="alps-query" name="query" type="search" placeholder="Search Matterhorn, Mont Blanc, Zugspitze, Großglockner…" autocomplete="off" maxlength="160" spellcheck="false"><button class="btn btn-primary" type="submit">Search</button></div>
+      </form>
+      <p id="alps-count" class="alps-count" aria-live="polite" role="status"></p>
+    </section>
+    <section class="alps-directory" aria-labelledby="alps-results-title">
+      <h2 id="alps-results-title" class="sr-only">Alpine mountains</h2>
+      <ul class="alps-list" id="alps-list"><li class="empty-state">Type a mountain or search all.</li></ul>
+    </section>
+    <section class="alps-footer-note" aria-label="Checklist + attribution"><p><a href="index.html#print-checklist">Open printable checklist</a> · <a href="mountains/matterhorn.html">Matterhorn</a> · <a href="mountains/mont-blanc.html">Mont Blanc</a> · <a href="mountains/eiger.html">Eiger</a> · <a href="mountains/jungfrau.html">Jungfrau</a> · <a href="mountains/monch.html">Mönch</a> · <a href="ATTRIBUTION.md">Attribution</a> · <a href="license.html">License</a></p><p>Mountain data source: Wikipedia lists and the UIAA four-thousander list. See <a href="ATTRIBUTION.md">ATTRIBUTION.md</a> for original and third-party sources, share-alike terms, and license details. This directory is a planning index, not a safety guarantee; verify access, conditions, and current restrictions before climbing.</p></section>
+  </main>
+  <script src="alps-mountains.js" defer></script><script src="alps.js" defer></script>
+</body>
+</html>
